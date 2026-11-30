@@ -4,4 +4,3 @@ public enum Sex {
     MALE,
     FEMALE
 }
-q

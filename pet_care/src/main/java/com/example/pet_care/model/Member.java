@@ -1,9 +1,6 @@
 package com.example.pet_care.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,7 +15,6 @@ public abstract class Member extends AppUser {
     //This tells java that the tables Owner and Vet get the fields mentioned in this class.
     //Instead of writing the same fields for owner and vet twice, I write them here.
     //Easier to change them later.
-
     //Email is unique within vets and owners. This means that the same email can both be used for a vet and for owner.
     //This is not a problem. Vets can also be owners with the same email and vice versa.
     @NotBlank
