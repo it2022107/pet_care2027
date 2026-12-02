@@ -31,9 +31,10 @@ public class Vet extends Member {
 
     //a vet can examine N species. A species can be examined by N vets
     @ElementCollection(targetClass = Species.class)
-    @CollectionTable(name = "vet_species", joinColumns = @JoinColumn(name = "id"))
+    @CollectionTable(name = "vet_species", joinColumns = @JoinColumn(name = "vet_id"))
     @Enumerated(EnumType.STRING)
     @NotNull
+    //it is a set so as to not have the same species twice
     private Set<Species> species = new HashSet<>();
 
 }

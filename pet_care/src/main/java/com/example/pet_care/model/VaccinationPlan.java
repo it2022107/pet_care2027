@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 //Analogws me tin prosvasi pou theloume na exoume sta pedia aytou to table
 //mporoume na vgaloume to fetchType.LAZY wste kathe fora pou fortwnetai row aytou toy table,
@@ -16,12 +17,12 @@ public class VaccinationPlan {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pet_id")
     @NotNull
     private Pet pet;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @NotNull
     private Vet updatedByVet;
 
@@ -29,11 +30,13 @@ public class VaccinationPlan {
     @NotNull
     private ScheduleType scheduleType;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @NotNull
-    private Vaccine vaccine;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private VaccineType vaccine;
 
-    @NotNull
+    private LocalDate nextDueDate;
+
     //This gets the sum() value from the vaccinationDose table doseAmount field
     private BigDecimal totalDose;
 

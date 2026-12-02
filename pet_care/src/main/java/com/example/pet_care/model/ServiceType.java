@@ -4,6 +4,7 @@ package com.example.pet_care.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 @Table
@@ -16,23 +17,13 @@ public class ServiceType {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
+    @NotNull
+    @NotBlank
     @Column(unique = true)
     private String name;
 
     @NotNull
-    @NotBlank
+    @Positive
     private int defaultDurationMinutes;
-
-    @NotNull
-    @NotBlank
-    private boolean isUrgent;
-
-    @NotNull
-    @NotBlank
-    private boolean requiresPriorVisit;
-
-
-
-
 
 }
