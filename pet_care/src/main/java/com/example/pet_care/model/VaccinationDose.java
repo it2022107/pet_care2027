@@ -2,13 +2,17 @@ package com.example.pet_care.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.util.RouteMatcher;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 
+//A dose is a medical record, so it has no setters once created.
 @Entity
 @Table
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class VaccinationDose {
 
     @Id
@@ -24,18 +28,24 @@ public class VaccinationDose {
     private BigDecimal doseAmountMl;
 
     @NotNull
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private VaccineType vaccineType;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(nullable = false)
+    private VaccinationPlan vaccinationPlan;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private VaccinationPlan vaccinationPlan;
+    private VaccinationRoute route;
 
     //can be null. Depends
     private String injectionSite;
 
-
-
+    public VaccinationDose(Appointment appointment, VaccinationPlan vaccinationPlan, BigDecimal doseAmountMl,
+                           VaccinationRoute route, String injectionSite) {
+        this.appointment = appointment;
+        this.vaccinationPlan = vaccinationPlan;
+        this.doseAmountMl = doseAmountMl;
+        this.route = route;
+        this.injectionSite = injectionSite;
+    }
 }

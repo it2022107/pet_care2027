@@ -1,8 +1,6 @@
 package com.example.pet_care.model;
 
-public enum ScheduleType {
+public enum VaccinationScheduleType {
     RECURRING,
     FIXED_DOSES,
-    STOPPED,
-    COMPLETED
 }

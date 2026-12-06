@@ -5,50 +5,70 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
+import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.SQLRestriction;
 
 import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
 @Table
-@NoArgsConstructor
-@SQLDelete(sql= "Update pet SET deleted_at = CURRENT_TIMESTAMP WHERE id = ?")
-@SQLRestriction("deleted_at IS NULL")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Pet {
 
     @Id
     @GeneratedValue(strategy= GenerationType.SEQUENCE)
     private Long id;
 
+    //A pet does not change owner, so no setter.
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Owner owner;
 
+    //No setter: vaccination plans depend on the species.
     @NotNull
     @Enumerated(EnumType.STRING)
     private Species species;
 
+    @Setter
     @NotNull
     @NotBlank
     private String name;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @NotNull
     private Sex sex;
 
+    @Setter
     @Past
     private LocalDate birthdate;
 
-    @Column(updatable = false)
+    //Set only through markDeleted().
     private Instant deletedAt;
 
     @CreationTimestamp
     @Column(updatable = false)
     private Instant createdAt;
 
+    public Pet(Owner owner, String name, Species species, Sex sex, LocalDate birthdate) {
+        this.owner = owner;
+        this.name = name;
+        this.species = species;
+        this.sex = sex;
+        this.birthdate = birthdate;
+    }
 
+    public boolean isDeleted() {
+        return deletedAt != null;
+    }
 
+    public void markDeleted() {
+        if (deletedAt == null) {
+            deletedAt = Instant.now();
+        }
+    }
 }

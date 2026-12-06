@@ -2,21 +2,20 @@ package com.example.pet_care.model;
 
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import lombok.Getter;
+import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
 
-import java.time.Instant;
 import java.time.LocalDate;
 
+//Getters and setters come from Member and AppUser.
 @Entity
 @Table
-@Setter
-@Getter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Owner extends Member {
 
-
+    public Owner(String username, String passwordHash, String email, String phoneNumber,
+                 String firstName, String lastName, LocalDate birthdate,
+                 String address, String postalCode) {
+        super(username, passwordHash, email, phoneNumber, firstName, lastName, birthdate, address, postalCode);
+    }
 }

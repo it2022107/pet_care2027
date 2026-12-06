@@ -1,5 +1,7 @@
 package com.example.pet_care.model;
 
+import lombok.Getter;
+
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
@@ -7,6 +9,7 @@ import java.util.Set;
 import static com.example.pet_care.model.VaccinationRoute.*;
 
 //This is an enumeration. Contains all the vaccines for each pet. All the possible vaccinationRoutes for each pet and vaccine.
+@Getter
 public enum VaccineType {
 
     //Dogs
@@ -37,9 +40,9 @@ public enum VaccineType {
     AVIAN_POLYOMAVIRUS("Avian polyomavirus", Species.PARROT, EnumSet.of(SUBCUTANEOUS, INTRAMUSCULAR)),
     PACHECOS_DISEASE("Pacheco's disease", Species.PARROT, EnumSet.of(SUBCUTANEOUS, INTRAMUSCULAR));
 
-    private String name;
-    private Species species;
-    private Set<VaccinationRoute> vaccinationRoutes;
+    private final String name;
+    private final Species species;
+    private final Set<VaccinationRoute> vaccinationRoutes;
 
     VaccineType(String name, Species species, Set<VaccinationRoute> vaccinationRoutes) {
         this.name = name;
