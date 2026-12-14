@@ -1,4 +1,4 @@
-package com.example.pet_care.model;
+package com.example.pet_care.core.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.AssertTrue;
@@ -12,11 +12,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Entity
 @Table
@@ -110,7 +106,7 @@ public class Appointment {
     }
 
     public void reject() {
-        changeStatus(AppointmentStatus.REJECTED, EnumSet.of(AppointmentStatus.PENDING));
+        changeStatus(AppointmentStatus.REJECTED, OPEN);
     }
 
     public void expire() {

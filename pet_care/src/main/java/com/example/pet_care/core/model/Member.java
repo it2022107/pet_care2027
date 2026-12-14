@@ -1,6 +1,7 @@
-package com.example.pet_care.model;
+package com.example.pet_care.core.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
 import jakarta.validation.constraints.*;
 import lombok.AccessLevel;
 import lombok.Getter;

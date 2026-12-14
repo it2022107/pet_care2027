@@ -1,4 +1,4 @@
-package com.example.pet_care.model;
+package com.example.pet_care.core.model;
 
 import lombok.Getter;
 
@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-import static com.example.pet_care.model.VaccinationRoute.*;
+import static com.example.pet_care.core.model.VaccinationRoute.*;
 
 //This is an enumeration. Contains all the vaccines for each pet. All the possible vaccinationRoutes for each pet and vaccine.
 @Getter

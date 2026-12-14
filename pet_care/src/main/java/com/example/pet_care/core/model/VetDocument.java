@@ -1,4 +1,4 @@
-package com.example.pet_care.model;
+package com.example.pet_care.core.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
