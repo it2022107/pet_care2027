@@ -25,7 +25,7 @@ public abstract class Member extends AppUser {
     @NotNull
     @Size(max = 254)
     @Email
-    @Column(unique = true)
+    @Column(nullable = false) //unique per table: see @Table on Owner and Vet
     private String email;
 
     @NotBlank

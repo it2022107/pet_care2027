@@ -14,14 +14,17 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+//Email is unique among vets only (an owner may use the same email). Named, see AppUser.
 @Table (
-        name = "vet"
-
+        name = "vet",
+        uniqueConstraints = @UniqueConstraint(name = Vet.UNIQUE_EMAIL, columnNames = "email")
 )
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Vet extends Member {
+
+    public static final String UNIQUE_EMAIL = "uk_vet_email";
 
     //Changed only through verify() and reject(), so no setter.
     @Enumerated(EnumType.STRING)
@@ -39,11 +42,23 @@ public class Vet extends Member {
     //it is a set so as to not have the same species twice
     private Set<Species> species = new HashSet<>();
 
+    //a vet offers N service types. A service type is offered by N vets.
+    //Hibernate creates the link table vet_service_type (vet_id, service_type_id).
+    //No setter, same reason as species. Use addServiceType/removeServiceType.
+    @Getter(AccessLevel.NONE)
+    @ManyToMany
+    @JoinTable(name = "vet_service_type",
+            joinColumns = @JoinColumn(name = "vet_id"),
+            inverseJoinColumns = @JoinColumn(name = "service_type_id"))
+    @NotEmpty
+    private Set<ServiceType> serviceTypes = new HashSet<>();
+
     public Vet(String username, String passwordHash, String email, String phoneNumber,
                String firstName, String lastName, LocalDate birthdate,
-               String address, String postalCode, Set<Species> species) {
+               String address, String postalCode, Set<Species> species, Set<ServiceType> serviceTypes) {
         super(username, passwordHash, email, phoneNumber, firstName, lastName, birthdate, address, postalCode);
         this.species.addAll(species);
+        this.serviceTypes.addAll(serviceTypes);
     }
 
     //Read-only view. Changes go through addSpecies/removeSpecies.
@@ -61,6 +76,22 @@ public class Vet extends Member {
 
     public boolean treats(Species s) {
         return species.contains(s);
+    }
+
+    public Set<ServiceType> getServiceTypes() {
+        return Collections.unmodifiableSet(serviceTypes);
+    }
+
+    public void addServiceType(ServiceType serviceType) {
+        serviceTypes.add(serviceType);
+    }
+
+    public void removeServiceType(ServiceType serviceType) {
+        serviceTypes.remove(serviceType);
+    }
+//Tha to xrisimopoiisoume sto booking. Gia na emfanizontai oi katalliloi ktiniatroi gia kathe serviceType
+    public boolean offers(ServiceType serviceType) {
+        return serviceTypes.stream().anyMatch(st -> st.getId().equals(serviceType.getId()));
     }
 
     public void verify() {

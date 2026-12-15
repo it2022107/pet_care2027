@@ -47,6 +47,11 @@ public class Pet {
     @Past
     private LocalDate birthdate;
 
+    //Key of the photo in FileStorageService (see StorageKeys.petPhoto).
+    //Can be null if no photo is provided (spec 3.1: the photo is optional).
+    @Setter
+    private String photoPath;
+
     //Set only through markDeleted().
     private Instant deletedAt;
 

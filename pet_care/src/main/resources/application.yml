@@ -7,3 +7,23 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB      # one uploaded file
+      max-request-size: 40MB   # one whole form: vet sign up sends up to 4 files (ID, license, degree, photo)
+
+petcare:
+  storage:
+    type: local                # local = files on this computer, s3 = Amazon S3 (production)
+    local:
+      root-dir: ./uploads      # relative to where the app is started; not under src/, so never public
+    s3:
+      bucket: petcare-uploads  # private bucket, Block Public Access on, encryption on
+      region: eu-central-1     # Frankfurt: inside the EU, for GDPR
+    allowed-document-types:    # vet identification documents (spec 2.3)
+      - application/pdf
+      - image/jpeg
+      - image/png
+    allowed-image-types:       # profile and pet photos
+      - image/jpeg
+      - image/png

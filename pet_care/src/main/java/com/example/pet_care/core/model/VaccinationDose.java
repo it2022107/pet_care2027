@@ -2,6 +2,7 @@ package com.example.pet_care.core.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,7 @@ public class VaccinationDose {
     private Appointment appointment;
 
     @NotNull
+    @Positive
     private BigDecimal doseAmountMl;
 
     @NotNull
