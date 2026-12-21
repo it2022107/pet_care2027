@@ -2,25 +2,29 @@ package com.example.pet_care.core.service;
 
 import com.example.pet_care.core.model.*;
 import com.example.pet_care.core.repository.*;
+import com.example.pet_care.core.service.dto.AdminAccountDTO;
 import com.example.pet_care.core.service.dto.AdminRegistrationDTO;
+import com.example.pet_care.core.service.dto.OwnerAccountDTO;
 import com.example.pet_care.core.service.dto.OwnerRegistrationDTO;
+import com.example.pet_care.core.service.dto.VetAccountDTO;
 import com.example.pet_care.core.service.dto.VetRegistrationDTO;
 import com.example.pet_care.core.service.fileStorage.FileStorageService;
 import com.example.pet_care.core.service.fileStorage.FileTypes;
 import com.example.pet_care.core.service.fileStorage.StorageKeys;
+import com.example.pet_care.core.service.fileStorage.StoredFileCleanup;
+import com.example.pet_care.core.service.mapper.AdminMapper;
+import com.example.pet_care.core.service.mapper.OwnerMapper;
+import com.example.pet_care.core.service.mapper.VetMapper;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionSynchronization;
-import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 
 @Service
 //1 owner mporei na einai kai vet! Me to idio email! Kai to antitheto!
@@ -43,12 +47,18 @@ public class AccountService {
 
     private final FileStorageService fileStorageService;
 
+    private final StoredFileCleanup storedFileCleanup;
+
+    private final OwnerMapper ownerMapper;
+    private final VetMapper vetMapper;
+    private final AdminMapper adminMapper;
+
     @Transactional
-    public Owner registerOwner(OwnerRegistrationDTO dto, MultipartFile photo) {
+    public OwnerAccountDTO registerOwner(OwnerRegistrationDTO dto, MultipartFile photo) {
 
         //Normalized once and used for both the checks and the saved owner, so they can never differ.
-        String username = normalize(dto.getUsername());
-        String email = normalize(dto.getEmail());
+        String username = InputNormalizer.normalize(dto.getUsername());
+        String email = InputNormalizer.normalize(dto.getEmail());
 
         if (appUserRepository.existsByUsername(username)) {
             throw new IllegalArgumentException("Username is taken");
@@ -85,21 +95,22 @@ public class AccountService {
         if (photoExtension != null) {
             String key = StorageKeys.profilePhoto(owner.getId(), photoExtension);
             fileStorageService.store(photo, key);
-            deleteFileIfRolledBack(key);
+            storedFileCleanup.deleteFileIfRolledBack(key);
             owner.setProfilePhotoPath(key);
         }
 
-        return owner;
+        //Converted last, so that hasProfilePhoto is correct.
+        return ownerMapper.toAccount(owner);
 
     }
 
     @Transactional
-    public Vet registerVet(VetRegistrationDTO dto, MultipartFile photo,
+    public VetAccountDTO registerVet(VetRegistrationDTO dto, MultipartFile photo,
                            MultipartFile idCard, MultipartFile license, MultipartFile degree) {
 
         //Normalized once and used for both the checks and the saved vet, so they can never differ.
-        String username = normalize(dto.getUsername());
-        String email = normalize(dto.getEmail());
+        String username = InputNormalizer.normalize(dto.getUsername());
+        String email = InputNormalizer.normalize(dto.getEmail());
 
         if (appUserRepository.existsByUsername(username)) {
             throw new IllegalArgumentException("Username is taken");
@@ -151,7 +162,7 @@ public class AccountService {
         if (photoExtension != null) {
             String key = StorageKeys.profilePhoto(vet.getId(), photoExtension);
             fileStorageService.store(photo, key);
-            deleteFileIfRolledBack(key);
+            storedFileCleanup.deleteFileIfRolledBack(key);
             vet.setProfilePhotoPath(key);
         }
 
@@ -159,17 +170,18 @@ public class AccountService {
         storeVetDocument(vet, VetDocumentType.LICENSE, license, licenseExtension);
         storeVetDocument(vet, VetDocumentType.DEGREE, degree, degreeExtension);
 
-        return vet;
+        //Converted last, so that hasProfilePhoto is correct.
+        return vetMapper.toAccount(vet);
 
 
 
     }
 
     @Transactional
-    public Admin registerAdmin(AdminRegistrationDTO dto) {
+    public AdminAccountDTO registerAdmin(AdminRegistrationDTO dto) {
 
         //Normalized once and used for both the check and the saved admin, so they can never differ.
-        String username = normalize(dto.getUsername());
+        String username = InputNormalizer.normalize(dto.getUsername());
 
         if (appUserRepository.existsByUsername(username)) {
             throw new IllegalArgumentException("Username is taken");
@@ -188,24 +200,17 @@ public class AccountService {
             throw (translateUniqueViolation(e, "Username is taken"));
         }
 
-        return admin;
-    }
-
-    //Usernames and emails are stored without surrounding spaces and in lowercase,
-    //so "Nikos" and "nikos", or "GGG@gmail.com" and "ggg@gmail.com", count as the same.
-    //Use the same method at login, so users can type them in any case.
-    public static String normalize(String value) {
-        return value.trim().toLowerCase(Locale.ROOT);
+        return adminMapper.toAccount(admin);
     }
 
     //Stores one identification document and saves its VetDocument row.
     //The vet must already be saved, because the key contains the vet's id.
-    //If the registration fails later, the file is deleted by deleteFileIfRolledBack
+    //If the registration fails later, the file is deleted by StoredFileCleanup
     //and the VetDocument row is undone by the rollback.
     private void storeVetDocument(Vet vet, VetDocumentType type, MultipartFile file, String extension) {
         String key = StorageKeys.vetDocument(vet.getId(), type, extension);
         fileStorageService.store(file, key);
-        deleteFileIfRolledBack(key);
+        storedFileCleanup.deleteFileIfRolledBack(key);
         vetDocumentRepository.save(new VetDocument(vet, type, key, FileTypes.contentType(extension)));
     }
 
@@ -233,17 +238,6 @@ public class AccountService {
             }
         }
         return null;
-    }
-
-    private void deleteFileIfRolledBack(String key) {
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-            @Override
-            public void afterCompletion(int status) {
-                if (status == STATUS_ROLLED_BACK) {
-                    fileStorageService.delete(key);
-                }
-            }
-        });
     }
 
 }
