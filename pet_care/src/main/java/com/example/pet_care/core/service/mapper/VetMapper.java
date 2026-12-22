@@ -1,7 +1,7 @@
 package com.example.pet_care.core.service.mapper;
 
 import com.example.pet_care.core.model.Vet;
-import com.example.pet_care.core.service.dto.VetAccountDTO;
+import com.example.pet_care.core.service.dto.response.VetAccountDTO;
 import org.springframework.stereotype.Component;
 
 //Converts Vet entities to the DTOs that the services return to the controllers.

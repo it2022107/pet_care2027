@@ -1,4 +1,4 @@
-package com.example.pet_care.core.service.dto;
+package com.example.pet_care.core.service.dto.request;
 
 import jakarta.validation.constraints.*;
 import lombok.Getter;

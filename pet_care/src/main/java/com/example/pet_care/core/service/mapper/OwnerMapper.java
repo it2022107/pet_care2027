@@ -1,7 +1,7 @@
 package com.example.pet_care.core.service.mapper;
 
 import com.example.pet_care.core.model.Owner;
-import com.example.pet_care.core.service.dto.OwnerAccountDTO;
+import com.example.pet_care.core.service.dto.response.OwnerAccountDTO;
 import org.springframework.stereotype.Component;
 
 //Converts Owner entities to the DTOs that the services return to the controllers.

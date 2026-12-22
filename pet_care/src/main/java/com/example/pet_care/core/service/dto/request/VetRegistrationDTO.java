@@ -1,4 +1,4 @@
-package com.example.pet_care.core.service.dto;
+package com.example.pet_care.core.service.dto.request;
 
 import com.example.pet_care.core.model.Species;
 import jakarta.validation.constraints.*;

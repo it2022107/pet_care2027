@@ -2,12 +2,12 @@ package com.example.pet_care.core.service;
 
 import com.example.pet_care.core.model.*;
 import com.example.pet_care.core.repository.*;
-import com.example.pet_care.core.service.dto.AdminAccountDTO;
-import com.example.pet_care.core.service.dto.AdminRegistrationDTO;
-import com.example.pet_care.core.service.dto.OwnerAccountDTO;
-import com.example.pet_care.core.service.dto.OwnerRegistrationDTO;
-import com.example.pet_care.core.service.dto.VetAccountDTO;
-import com.example.pet_care.core.service.dto.VetRegistrationDTO;
+import com.example.pet_care.core.service.dto.response.AdminAccountDTO;
+import com.example.pet_care.core.service.dto.request.AdminRegistrationDTO;
+import com.example.pet_care.core.service.dto.response.OwnerAccountDTO;
+import com.example.pet_care.core.service.dto.request.OwnerRegistrationDTO;
+import com.example.pet_care.core.service.dto.response.VetAccountDTO;
+import com.example.pet_care.core.service.dto.request.VetRegistrationDTO;
 import com.example.pet_care.core.service.fileStorage.FileStorageService;
 import com.example.pet_care.core.service.fileStorage.FileTypes;
 import com.example.pet_care.core.service.fileStorage.StorageKeys;
@@ -172,8 +172,6 @@ public class AccountService {
 
         //Converted last, so that hasProfilePhoto is correct.
         return vetMapper.toAccount(vet);
-
-
 
     }
 

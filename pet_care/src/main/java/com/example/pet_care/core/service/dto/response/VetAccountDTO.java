@@ -1,4 +1,4 @@
-package com.example.pet_care.core.service.dto;
+package com.example.pet_care.core.service.dto.response;
 
 import com.example.pet_care.core.model.VetVerificationStatus;
 
