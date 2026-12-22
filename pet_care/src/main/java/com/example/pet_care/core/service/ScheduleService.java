@@ -56,6 +56,10 @@ public class ScheduleService {
 
 
     }
+    //not yet implemented. Will be implemented
+    public void updateSchedule() {
+
+    }
 
     //Checks only the shifts of one request with each other. It does not read the database.
     //Rejects shifts that do not start before they end, duplicates, and shifts of the same day that overlap.
