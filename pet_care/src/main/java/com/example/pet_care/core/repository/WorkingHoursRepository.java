@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface WorkingHoursRepository extends JpaRepository<WorkingHours, Long> {
 
@@ -16,6 +17,7 @@ public interface WorkingHoursRepository extends JpaRepository<WorkingHours, Long
 
     public List<WorkingHours> findByVetIdAndDayOfTheWeek(Long vetId, Days day);
 
+    public Optional<WorkingHours> findByIdAndVetId(Long id, Long vetId);
 
     public void deleteByVetId(Long vetId);
 

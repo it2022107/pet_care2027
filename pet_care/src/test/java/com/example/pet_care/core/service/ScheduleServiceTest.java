@@ -40,7 +40,7 @@ class ScheduleServiceTest {
 
     @BeforeEach
     void setUp() {
-        when(vetRepository.findById(VET_ID)).thenReturn(Optional.of(vet));
+        when(vetRepository.findByIdForUpdate(VET_ID)).thenReturn(Optional.of(vet));
         when(workingHoursRepository.saveAll(anyList())).thenAnswer(call -> call.getArgument(0));
     }
 
@@ -137,7 +137,7 @@ class ScheduleServiceTest {
 
     @Test
     void addSchedule_rejectsUnknownVet() {
-        when(vetRepository.findById(VET_ID)).thenReturn(Optional.empty());
+        when(vetRepository.findByIdForUpdate(VET_ID)).thenReturn(Optional.empty());
 
         assertRejected("Vet not found", shift(Days.MONDAY, "09:00", "13:00"));
     }

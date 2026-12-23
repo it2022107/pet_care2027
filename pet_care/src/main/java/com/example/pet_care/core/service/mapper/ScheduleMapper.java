@@ -22,13 +22,16 @@ public class ScheduleMapper {
         return new WeeklyScheduleDetailsDTO(dailySchedules);
     }
 
-    private DailyScheduleDetailsDTO toDailyDetails(WorkingHours hours) {
+    public DailyScheduleDetailsDTO toDailyDetails(WorkingHours hours) {
         return new DailyScheduleDetailsDTO(
                 hours.getId(),
                 hours.getDayOfTheWeek(),
                 hours.getStartTime(),
                 hours.getEndTime()
         );
+
+
+
     }
 
 
