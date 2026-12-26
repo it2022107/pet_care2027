@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http:\\www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+
+    <title>Home Page</title>
+
+</head>
+    <body>
+
+        <header layout:fragment="header">
+            <h1>Pet Care</h1>
+        </header>
+
+        <section layout:fragment="main">
+            <p>Not fully implemented</p>
+
+            <p><a th:href="@{/login}" class="btn btn-primary">Log in</a></p>
+            <p><a th:href="@{/register}" class="btn btn-primary">Register</a></p>
+        </section>
+
+    </body>
+</html>
