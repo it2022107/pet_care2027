@@ -1,54 +1,125 @@
 <!DOCTYPE html>
 
-<html xmlns:th="http:\\www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
 
 <head>
     <title>Register Pet Owner</title>
 </head>
 
 <body>
-    <h1>Registration Form</h1>
-    <form th:action=@{/registerOwner} method="post" th:object="${petOwner}" >
 
-        <br>
-        <label>First Name</label>
-        <input th:field="*{firstName}" />
-        </br>
+    <header layout:fragment="header">
+        <h1>Pet Care <small>Owner Registration</small></h1>
+    </header>
 
-        <br>
-        <label>Last Name</label>
-        <input th:field="*{lastName}"/>
-        </br>
+    <section layout:fragment="main">
 
-        <br>
-        <label>Email Address</label>
-        <input th:field="*{email}" />
-        </br>
+        <form th:action="@{/registerOwner}" method="post" th:object="${owner}" >
 
-        <br>
-        <label>Phone Number</label>
-        <input th:field="*{phoneNumber}" />
-        </br>
+            <div class="mb-3">
+                <label class="form-label">username</label>
+                <input th:field="*{username}" class="form-control" required />
+            </div>
 
-        <br>
-        <label>Pet Name</label>
-        <input th:field="*{petName}" />
-        </br>
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input th:field="*{firstName}" class="form-control" required/>
+            </div>
 
-        <br>
-        <label>Pet Type</label>
-        <input th:field="*{petType}" />
-        </br>
 
-        <!-- TODO CHANGE MEEEEEEE -->
-        <br>
-        <label>Password</label>
-        <input type="password" th:field="*{rawPassword}" />
-        </br>
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input th:field="*{lastName}" class="form-control" required/>
+            </div>
 
-        <br>
-        <button type="submit">Create Pet Owner</button>
-        </br>
-    </form>
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" th:field="*{email}" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile Phone Number</label>
+                <input type="tel" th:field="*{phoneNumber}" class="form-control" required/>
+            </div>
+
+
+            <!--DROP WHEEL FOR BIRTHDAY -->
+            <div class="mb-3">
+                <label for="dob-day" class="form-label">Date Of Birth</label>
+                <div class="row g-2">
+                    <div class="col-4">
+                        <select name="dobDay" id="dob-day">
+                            <option value=""> Day</option>
+                            <option th:each="d: ${days}"
+                                    th:value="${d}"
+                                    th:text="${#numbers.formatInteger(d,2)}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-4">
+                        <select name="dobMonth" id="dob-month">
+                            <option value="">Month</option>
+                            <option th:each="m : ${months}"
+                                    th:value="${m.value}"
+                                    th:text="${m.name()}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-4">
+                        <select name="dobYear" id="dob-year">
+                            <option value="">Year</option>
+                            <option th:each="y : ${years}"
+                                    th:value="${y}"
+                                    th:text="${y}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <input th:field="*{Address}" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Postal Code</label>
+                <input type="text" th:field="*{postalCode}" class="form-control" required />
+            </div>
+
+
+            <!--TODO CREATE  PET REGISTRATION PAGE -->
+            <!--
+
+            <br>
+            <label>Pet Name</label>
+            <input th:field="*{petName}" />
+            </br>
+
+            <br>
+            <label>Pet Type</label>
+            <input th:field="*{petType}" />
+            </br>
+
+            -->
+
+
+            <!-- TODO CHANGE MEEEEEEE -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" th:field="*{passwordHash}" class="form-control" required />   <!-- TODO change me -->
+            </div>
+
+            <div class="mb-6">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+
+        </form>
+    </section>
 
 </body>
