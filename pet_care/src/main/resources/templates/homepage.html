@@ -13,13 +13,25 @@
 
         <header layout:fragment="header">
             <h1>Pet Care</h1>
+            <h3>Innovative platform for connecting pet owners and vets</h3>
         </header>
 
         <section layout:fragment="main">
-            <p>Not fully implemented</p>
 
-            <p><a th:href="@{/login}" class="btn btn-primary">Log in</a></p>
-            <p><a th:href="@{/register}" class="btn btn-primary">Register</a></p>
+            <div class="mb-4">
+                <img src="https://veterinary.stmatthews.edu/uploads/sites/8/2024/01/Career-in-Veterinary-Medicine.png?quality=80" style="width: 100%" />
+            </div>
+
+            <div>
+                <p>Pet Care is the future of veterinarian service providers, it connects pet owners and vets with the push of a button</p>
+                <p>giving the pet owner the ability to talk with the best vets for the wellbeing of their pets </p>
+                <p>Our small animal friends are in the best hands with our vets here!</p>
+            </div>
+
+            <div class="text-center mt-4">
+                <p><a th:href="@{/login}" class="btn btn-primary">Log in</a></p>
+                <p><a th:href="@{/register}" class="btn btn-primary">Register</a></p>
+            </div>
         </section>
 
     </body>
