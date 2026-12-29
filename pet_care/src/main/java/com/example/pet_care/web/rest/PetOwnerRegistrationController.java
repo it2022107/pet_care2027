@@ -2,6 +2,7 @@ package com.example.pet_care.web.rest;
 
 
 import com.example.pet_care.core.model.Owner;
+import com.example.pet_care.core.model.Pet;
 import com.example.pet_care.core.model.PetOwner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -51,6 +52,13 @@ public class PetOwnerRegistrationController {
     @PostMapping("/registerOwner")
     public String processPetOwnerRegistration(@ModelAttribute("petOwner") PetOwner petOwner) {
         return null;
+    }
+
+    @GetMapping("/registerPet")
+    public String showPetRegistration(final Model model) {
+
+        model.addAttribute("pet", new Pet(null, "", null, null, null));
+        return "registerPet";
     }
 
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title>Register Pet Owner</title>
+</head>
+
+
+
+<body>
+        <!--TODO AFTER SECURITY TIE THE OWNER AND THE PET -->
+
+    <header layout:fragment="header">
+        <h1>Pet Care <small>Owner Registration</small></h1>
+    </header>
+
+    <section layout:fragment="main">
+
+        <form th:action="@{/registerPet}" method="post" th:object="${pet}" >
+
+            <div class="mb-3">
+                <label class="form-label">name</label>
+                <input th:field="*{name}" class="form-control" required />
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Species</label>
+                <div class="row g-2">
+                    <div class="col-4">
+                        <select name="Species" id="species">
+                            <option value="cat">Cat</option>
+                            <option value="dog">Dog</option>
+                            <option value="parrot">Parrot</option>
+                            <option value="hamster">Hamster</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">species</label>
+                <input th:field="*{species}" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">sex</label>
+                <input th:field="*{sex}" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Photo</label>
+                <input type=file accept=".jpg, .jpeg, .pdf"  th:field="*{photoPath}" />
+            </div>
+
+
+        </form>
+    </section>
+
+</body>
